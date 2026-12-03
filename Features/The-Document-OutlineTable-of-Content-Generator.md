@@ -19,7 +19,16 @@ The primary use for the Document outline is to provide quick document navigation
 > The Document Outline sidebar is available only on Markdown documents and disappears on non-Markdown docs.
 
 ### Embedding a Table of Contents
-The @icon-edit button in the toolbar lets you generate a Table of Contents as a list of Markdown links that point to the internal links of the page. 
+
+Use the Document Outline to insert a static list of links or a marker for an automatically generated table of contents (TOC).
+
+#### Static Snapshot Table of Contents
+
+The @icon-edit button inserts a snapshot of the document headings as a list of Markdown links.
+
+#### First-time TOC Creation at the Cursor
+
+If the document has no static TOC, Markdown Monster inserts one at the cursor using the headings below it. Place the cursor after the title or introduction to leave those headings out.
 
 The TOC is embedded into the Markdown document at the current cursor position, as a list of markdown tags delimited by HTML comments that identify the table of content and allow the TOC to be replaced on subsequent re-generation.
 
@@ -52,7 +61,9 @@ Here's an example of a generated TOC:
 <!-- End Document Outline -->
 ```
 
-You can update the outline at any time and will be prompted if a TOC already exists. If you continue, the existing document TOC is replaced with the new current updated one.
+#### Updating an Existing Static TOC
+
+If the document already has a static TOC, generating another one replaces it at its current location. To move it, delete the old TOC and generate a new one at the desired cursor position.
 
 ### Setting the Max Outline Level
 The default max outline level is `H1` - `H4` meaning all headers up to **H4** are included in the outline and Table of Contents creation, but **H5** and **H6** are not.
@@ -62,3 +73,11 @@ You can customize the outline level via the `MaxDocumentOutlineLevel` configurat
 ![](/images/setmaxdocumentoutlinelevel.png)
 
 The textbox lets you type in a number between 1 and 6 to specify the max outline level. 3 or 4 generally will be a good outlining level to use (4 is the default), but it depends on your writing style.
+
+#### Auto-Generated Table of Contents
+
+Use the automatic TOC button in the Document Outline to insert a marker at the cursor. You can also type `[TOC]` or `[[_TOC_]]` on a line by itself where you want the table of contents to appear.
+
+In Markdown Monster 4.8 and later, setting `UseTableOfContents` to `true` enables rendering for both markers. A separate setting controls which marker the Document Outline inserts; it does not change which markers render.
+
+These markers are renderer extensions. If you publish the Markdown elsewhere, use the marker that the target platform supports. [Azure DevOps Wiki](https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance?view=azure-devops#table-of-contents-for-wiki-pages) uses `[[_TOC_]]`, so existing Wiki pages can keep their markers.
